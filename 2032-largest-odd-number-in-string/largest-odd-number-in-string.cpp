@@ -1,35 +1,25 @@
 class Solution {
 public:
     string largestOddNumber(string num) {
-    
-    int i=num.size()-1;
-    int index=-1;
-    while(i>=0 && (num[i]-'0')%2==0){
-        i--;
-    }
+          
+            //"52"
+            string res="";
+            
+            int n=num.size();
 
-    index=i;
+            int i=n-1;
 
+            while(i>=0 && (num[i]-'0')%2==0){
+                i--;
+            }
+            if(i<0){
+                return "";
+            }
+            int index=i;
+            for(int j=0; j<=index; j++){
+                res+=num[j];
+            }
 
-    string res="";
-  if(index<0){
-
-    return "";
-
-  }
-
-  for(i=0; i<=index; i++){
-    res+=num[i];
-  }
-
-  return res;
-
-
-
-
-
-
-
-        
+            return res;
     }
 };
